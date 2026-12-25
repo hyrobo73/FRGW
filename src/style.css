@@ -1,0 +1,1922 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;600;700&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap');
+
+:root {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: #25241f;
+  background: #fff8f2;
+  font-synthesis: none;
+  --ink: #4b4541;
+  --muted: #948b84;
+  --line: #eee1d7;
+  --paper: #fffaf5;
+  --accent: #e89b89;
+  --accent-dark: #9e6257;
+  --accent-soft: #fde8df;
+  --green: #769b88;
+}
+
+:root[data-theme='한식'] {
+  --accent: #9fc8ae;
+  --accent-dark: #537763;
+  --accent-soft: #e3f1e7;
+}
+
+:root[data-theme='중식'] {
+  --accent: #efaaa8;
+  --accent-dark: #9c5b5b;
+  --accent-soft: #fde3e1;
+}
+
+:root[data-theme='일식'] {
+  --accent: #bbb6df;
+  --accent-dark: #6d678f;
+  --accent-soft: #ebe9f8;
+}
+
+:root[data-theme='양식'] {
+  --accent: #e8c587;
+  --accent-dark: #886c3f;
+  --accent-soft: #faecd2;
+}
+
+:root[data-theme='간식'] {
+  --accent: #efbd81;
+  --accent-dark: #946534;
+  --accent-soft: #fff0d9;
+}
+
+:root[data-theme='분식'] {
+  --accent: #e98f78;
+  --accent-dark: #9b5141;
+  --accent-soft: #fde5dc;
+}
+
+:root[data-theme='아시아음식'] {
+  --accent: #9eb9a1;
+  --accent-dark: #526e55;
+  --accent-soft: #e4efe3;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  min-width: 320px;
+  overflow: hidden;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  color: inherit;
+}
+
+#app {
+  display: grid;
+  grid-template-columns: 410px 1fr;
+}
+
+.sidebar {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 30px 26px 16px;
+  background: linear-gradient(165deg, #fffaf5 0%, #fff7f0 55%, #f8f4ed 100%);
+  border-right: 1px solid var(--line);
+  box-shadow: 8px 0 36px rgb(102 78 62 / 9%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 49px;
+  height: 49px;
+  border-radius: 50% 50% 46% 54%;
+  color: white;
+  background: var(--accent);
+  font-size: 14px;
+  font-weight: 800;
+  transform: rotate(-5deg);
+  box-shadow: 0 7px 18px color-mix(in srgb, var(--accent) 38%, transparent);
+}
+
+.brand-mark::first-line {
+  transform: rotate(5deg);
+}
+
+.map-top-controls {
+  position: absolute;
+  z-index: 13;
+  top: 22px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 14px 10px 12px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 999px;
+  color: var(--accent-dark);
+  background: rgb(255 250 245 / 92%);
+  box-shadow: 0 8px 24px rgb(62 49 39 / 16%);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform .18s ease, color .18s ease, background .18s ease, box-shadow .18s ease;
+}
+
+.home-button svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.home-button:hover {
+  color: white;
+  background: var(--accent);
+  box-shadow: 0 10px 28px color-mix(in srgb, var(--accent) 35%, transparent);
+  transform: translateY(-2px);
+}
+
+.home-button:active {
+  transform: translateY(0);
+}
+
+.home-button:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 42%, transparent);
+  outline-offset: 3px;
+}
+
+.eyebrow {
+  margin: 0 0 2px;
+  color: var(--accent);
+  font: 700 10px/1.2 'DM Sans';
+  letter-spacing: .16em;
+}
+
+h1 {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -.05em;
+}
+
+.intro {
+  margin: 20px 0 19px;
+  color: #747067;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 15px 0 22px;
+  padding: 5px 5px 5px 14px;
+  border: 1px solid #ddd7cb;
+  border-radius: 12px;
+  background: white;
+  transition: .2s;
+}
+
+.search-form:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
+}
+
+.search-icon {
+  width: 14px;
+  height: 14px;
+  border: 2px solid #928d83;
+  border-radius: 50%;
+  position: relative;
+  flex: 0 0 auto;
+}
+
+.search-icon::after {
+  content: '';
+  position: absolute;
+  width: 6px;
+  height: 2px;
+  right: -5px;
+  bottom: -2px;
+  background: #928d83;
+  transform: rotate(45deg);
+}
+
+.search-form input {
+  min-width: 0;
+  flex: 1;
+  padding: 7px 4px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  font-size: 13px;
+}
+
+.search-form button {
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 8px;
+  color: white;
+  background: var(--ink);
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 11px;
+}
+
+.result-label {
+  margin: 0 0 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.list-heading strong {
+  font-size: 16px;
+}
+
+.location-button {
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 7px 11px;
+  background: transparent;
+  color: #666158;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.location-button span {
+  color: var(--accent);
+  font-size: 15px;
+  vertical-align: -1px;
+}
+
+.location-button:disabled {
+  opacity: .5;
+  cursor: wait;
+}
+
+.status {
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border-radius: 9px;
+  color: #776d5d;
+  background: #f5f1e8;
+  font-size: 12px;
+}
+
+.status--error {
+  color: #a23124;
+  background: #fff0ec;
+}
+
+.status--notice {
+  color: #38624f;
+  background: #edf6f1;
+}
+
+.status--empty {
+  text-align: center;
+  padding: 30px 12px;
+}
+
+.restaurant-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0 -10px 0 0;
+  padding: 0 10px 0 0;
+  list-style: none;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: #d8d1c6 transparent;
+}
+
+.restaurant-card {
+  border-top: 1px solid var(--line);
+}
+
+.restaurant-card:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.restaurant-card button {
+  display: grid;
+  grid-template-columns: 28px 1fr 16px;
+  gap: 9px;
+  align-items: center;
+  width: 100%;
+  padding: 16px 7px;
+  border: 0;
+  text-align: left;
+  background: transparent;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.restaurant-card button:hover,
+.restaurant-card.is-selected button {
+  background: var(--accent-soft);
+  transform: translateX(3px);
+}
+
+.rank {
+  align-self: start;
+  padding-top: 2px;
+  color: #aaa399;
+  font: 600 10px/1.4 'DM Sans';
+  letter-spacing: .05em;
+}
+
+.card-content {
+  display: block;
+  min-width: 0;
+}
+
+.card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.card-top strong {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  letter-spacing: -.02em;
+}
+
+.rating {
+  flex: 0 0 auto;
+  color: var(--accent-dark);
+  font: 700 11px 'DM Sans';
+}
+
+.rating span {
+  color: var(--accent);
+}
+
+.rating .review-count {
+  margin-left: 5px;
+  color: #706c64;
+  font: 500 10px 'DM Sans', sans-serif;
+}
+
+.kakao-result {
+  flex: 0 0 auto;
+  color: var(--green);
+  font-size: 9px;
+  font-weight: 700;
+}
+
+.address,
+.category {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.address {
+  margin-top: 5px;
+  color: #706c64;
+  font-size: 11px;
+}
+
+.category {
+  margin-top: 4px;
+  color: #aaa49a;
+  font-size: 10px;
+}
+
+.arrow {
+  color: #bbb4aa;
+  font-size: 15px;
+}
+
+.pagination {
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  padding-top: 12px;
+}
+
+.pagination:empty {
+  display: none;
+}
+
+.pagination button {
+  width: 27px;
+  height: 27px;
+  border: 0;
+  border-radius: 50%;
+  color: #8d877d;
+  background: transparent;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.pagination button.is-active {
+  color: white;
+  background: var(--accent);
+}
+
+.map-visitor-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  flex: 0 0 auto;
+  margin-top: 12px;
+  padding: 7px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgb(255 255 255 / 70%);
+}
+
+.map-visitor-stats>div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px 10px;
+  border-radius: 9px;
+  background: var(--accent-soft);
+}
+
+.map-visitor-stats span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.map-visitor-stats strong {
+  color: var(--accent-dark);
+  font: 700 14px/1 'DM Sans', 'Noto Sans KR', sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+
+.sidebar-footer {
+  padding-top: 11px;
+  color: #b0aaa0;
+  font-size: 9px;
+  text-align: center;
+}
+
+.map-shell {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  background: #e8e3d8;
+}
+
+#map {
+  width: 100%;
+  height: 100%;
+}
+
+.map-type-buttons {
+  display: flex;
+  overflow: hidden;
+  border: 1px solid #d8d4cc;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 16%);
+}
+
+.map-type-buttons button {
+  min-width: 48px;
+  min-height: 34px;
+  padding: 7px 10px;
+  border: 0;
+  color: #444;
+  background: white;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.map-type-buttons button+button {
+  border-left: 1px solid #e5e1da;
+}
+
+.map-type-buttons button.is-active {
+  color: white;
+  background: #4a4a4a;
+  font-weight: 700;
+}
+
+.map-type-buttons button:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.roadview-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.roadview-toggle svg {
+  width: 17px;
+  height: 17px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.roadview-panel {
+  position: absolute;
+  z-index: 12;
+  inset: auto 0 0;
+  height: 45%;
+  min-height: 190px;
+  background: #e8e3d8;
+  border-top: 3px solid white;
+}
+
+.roadview-panel[hidden], .roadview-hint[hidden] { display: none; }
+.roadview-canvas { width: 100%; height: 100%; }
+.roadview-minimap {
+  position: absolute;
+  z-index: 1;
+  bottom: 10px;
+  left: 10px;
+  width: min(230px, 38%);
+  height: min(150px, 48%);
+  overflow: hidden;
+  border: 2px solid white;
+  border-radius: 4px;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 28%);
+}
+.roadview-minimap-canvas { width: 100%; height: 100%; }
+.roadview-map-status {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: 70%;
+  padding: 7px 12px;
+  border-radius: 5px;
+  background: rgb(255 255 255 / 95%);
+  color: #333;
+  font-size: 12px;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+}
+.roadview-map-status[hidden] { display: none; }
+.roadview-map-zoom {
+  position: absolute;
+  z-index: 3;
+  top: 4px;
+  left: 4px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 20%);
+}
+.roadview-map-zoom button {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: 0;
+  background: white;
+  color: #333;
+  font-size: 19px;
+  line-height: 1;
+  cursor: pointer;
+}
+.roadview-map-zoom button + button { border-top: 1px solid #ddd; }
+.roadview-resize {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  right: 0;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 0 0 0 5px;
+  background: rgb(255 255 255 / 90%);
+  cursor: nesw-resize;
+  touch-action: none;
+}
+.roadview-resize::after {
+  content: '↗';
+  color: #31516b;
+  font-size: 18px;
+  font-weight: 700;
+}
+@media (min-width: 761px) and (pointer: fine) {
+  .roadview-panel {
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+    border: 0;
+  }
+}
+.roadview-direction {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+}
+.roadview-direction-arrow {
+  position: absolute;
+  inset: 0;
+  background: rgb(40 136 242 / 55%);
+  clip-path: polygon(50% 0, 87% 48%, 62% 59%, 50% 52%, 38% 59%, 13% 48%);
+}
+.roadview-direction-dot {
+  position: absolute;
+  top: 17px;
+  left: 17px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #2185ed;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 45%);
+}
+.roadview-close {
+  position: absolute;
+  z-index: 1;
+  top: 8px;
+  right: 8px;
+  width: 36px;
+  height: 36px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  font-size: 26px;
+  cursor: pointer;
+}
+.roadview-hint {
+  position: absolute;
+  z-index: 14;
+  top: 72px;
+  right: 12px;
+  max-width: min(310px, 80%);
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: white;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 20%);
+  color: #333;
+  font-size: 12px;
+}
+
+.map-location-control {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 8px 0 0 0;
+  padding: 0;
+  border: 1px solid #d8d4cc;
+  border-radius: 5px;
+  color: #444;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+  cursor: pointer;
+}
+
+.map-location-control:hover {
+  color: #2878d0;
+  background: #f7faff;
+}
+
+.map-location-control:focus-visible {
+  outline: 2px solid #2878d0;
+  outline-offset: 2px;
+}
+
+.map-location-control:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.map-location-control svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-control-stack {
+  position: absolute;
+  z-index: 14;
+  right: 10px;
+  bottom: calc(var(--sheet-offset, 0px) + 14px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  transition: bottom .16s ease-out;
+}
+
+.map-zoom-control {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  overflow: hidden;
+  width: 38px;
+  padding: 2px;
+  border: 1px solid #d8d4cc;
+  border-radius: 5px;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+}
+
+.map-zoom-control button {
+  width: 32px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  color: #444;
+  background: #fff;
+  font: 22px/1 Arial, sans-serif;
+  cursor: pointer;
+}
+
+.map-zoom-control button:hover {
+  color: #2878d0;
+  background: #f7faff;
+}
+
+.map-zoom-control button:focus-visible,
+.map-zoom-control input:focus-visible {
+  outline: 2px solid #2878d0;
+  outline-offset: -2px;
+}
+
+.map-zoom-control input {
+  width: 28px;
+  height: 82px;
+  margin: 4px 0;
+  accent-color: #555;
+  writing-mode: vertical-lr;
+  direction: rtl;
+  cursor: pointer;
+}
+
+.map-location-control {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid #d8d4cc;
+  border-radius: 5px;
+  color: #444;
+  background: #fff;
+  box-shadow: 0 2px 6px rgb(0 0 0 / 18%);
+  cursor: pointer;
+}
+
+.map-location-control:hover {
+  color: #2878d0;
+  background: #f7faff;
+}
+
+.map-location-control:focus-visible {
+  outline: 2px solid #2878d0;
+  outline-offset: 2px;
+}
+
+.map-location-control:disabled {
+  opacity: .55;
+  cursor: wait;
+}
+
+.map-location-control svg {
+  width: 21px;
+  height: 21px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.map-caption {
+  position: absolute;
+  z-index: 2;
+  top: 22px;
+  left: 24px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 15px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 30px;
+  background: rgb(255 254 251 / 91%);
+  box-shadow: 0 7px 24px rgb(47 42 32 / 13%);
+  backdrop-filter: blur(10px);
+  font-size: 12px;
+}
+
+.map-caption span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+.map-caption strong {
+  color: var(--accent-dark);
+}
+
+.map-category-tabs {
+  position: absolute;
+  z-index: 3;
+  top: 74px;
+  left: 24px;
+  display: flex;
+  width: max-content;
+  max-width: calc(100% - 48px);
+  gap: 5px;
+  padding: 5px;
+  border: 1px solid rgb(255 255 255 / 75%);
+  border-radius: 28px;
+  background: rgb(255 254 251 / 92%);
+  box-shadow: 0 7px 24px rgb(47 42 32 / 13%);
+  backdrop-filter: blur(10px);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x;
+}
+
+.map-category-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.map-category-tabs button {
+  min-width: 52px;
+  min-height: 42px;
+  flex: 0 0 auto;
+  padding: 9px 13px;
+  border: 0;
+  border-radius: 20px;
+  color: #777168;
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .18s ease;
+}
+
+.map-category-tabs button span {
+  display: inline-block;
+  margin-right: 4px;
+  font-size: 13px;
+  transition: transform .2s ease;
+}
+
+.map-category-tabs button:hover span,
+.map-category-tabs button.is-active span {
+  transform: translateY(-1px) rotate(-7deg) scale(1.08);
+}
+
+.map-category-tabs button:hover {
+  color: var(--accent-dark);
+  background: var(--accent-soft);
+}
+
+.map-category-tabs button:focus-visible,
+.mobile-list-button:focus-visible,
+.mobile-panel-close:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 65%, white);
+  outline-offset: 2px;
+}
+
+.map-category-tabs button[data-category='전체'].is-active {
+  color: #795849;
+  background: #f4c5b4;
+}
+
+.map-category-tabs button[data-category='한식'].is-active {
+  color: #456b58;
+  background: #b9dcc4;
+}
+
+.map-category-tabs button[data-category='중식'].is-active {
+  color: #8e4d50;
+  background: #f5c2c0;
+}
+
+.map-category-tabs button[data-category='일식'].is-active {
+  color: #625b89;
+  background: #d1cdec;
+}
+
+.map-category-tabs button[data-category='양식'].is-active {
+  color: #80633a;
+  background: #f1d6a8;
+}
+
+.map-category-tabs button[data-category='간식'].is-active {
+  color: #946534;
+  background: #ffe3b9;
+}
+
+.map-category-tabs button[data-category='분식'].is-active {
+  color: #9b5141;
+  background: #ffd4c7;
+}
+
+.map-category-tabs button[data-category='아시아음식'].is-active {
+  color: #526e55;
+  background: #d2e5d1;
+}
+
+.map-category-tabs button.is-active {
+  box-shadow: 0 4px 12px rgb(97 76 64 / 15%);
+}
+
+.theme-props {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.theme-props span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 1px solid rgb(255 255 255 / 80%);
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--accent-soft) 88%, white);
+  box-shadow: 0 10px 28px rgb(74 58 47 / 11%);
+  font-size: 29px;
+  opacity: .9;
+  transition: background .3s ease, transform .3s ease;
+}
+
+.theme-props span::before {
+  filter: saturate(.78);
+}
+
+.theme-props .prop-one {
+  left: 28px;
+  bottom: 26px;
+  transform: rotate(7deg);
+}
+
+.theme-props .prop-two {
+  left: 101px;
+  bottom: 43px;
+  width: 44px;
+  height: 44px;
+  border-radius: 15px;
+  font-size: 21px;
+  transform: rotate(-9deg);
+}
+
+.theme-props .prop-three {
+  left: 39px;
+  bottom: 101px;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  font-size: 19px;
+  transform: rotate(13deg);
+}
+
+.map-shell[data-theme='전체'] .prop-one::before {
+  content: '🍽️';
+}
+
+.map-shell[data-theme='전체'] .prop-two::before {
+  content: '🥄';
+}
+
+.map-shell[data-theme='전체'] .prop-three::before {
+  content: '🌿';
+}
+
+.map-shell[data-theme='한식'] .prop-one::before {
+  content: '🍚';
+}
+
+.map-shell[data-theme='한식'] .prop-two::before {
+  content: '🥢';
+}
+
+.map-shell[data-theme='한식'] .prop-three::before {
+  content: '🏺';
+}
+
+.map-shell[data-theme='중식'] .prop-one::before {
+  content: '🏮';
+}
+
+.map-shell[data-theme='중식'] .prop-two::before {
+  content: '🥟';
+}
+
+.map-shell[data-theme='중식'] .prop-three::before {
+  content: '🥢';
+}
+
+.map-shell[data-theme='일식'] .prop-one::before {
+  content: '🍣';
+}
+
+.map-shell[data-theme='일식'] .prop-two::before {
+  content: '🍵';
+}
+
+.map-shell[data-theme='일식'] .prop-three::before {
+  content: '🎐';
+}
+
+.map-shell[data-theme='양식'] .prop-one::before {
+  content: '🥖';
+}
+
+.map-shell[data-theme='양식'] .prop-two::before {
+  content: '🍴';
+}
+
+.map-shell[data-theme='양식'] .prop-three::before {
+  content: '🧀';
+}
+
+.map-shell[data-theme='간식'] .prop-one::before {
+  content: '🍰';
+}
+
+.map-shell[data-theme='간식'] .prop-two::before {
+  content: '🍪';
+}
+
+.map-shell[data-theme='간식'] .prop-three::before {
+  content: '🧁';
+}
+
+.map-shell[data-theme='분식'] .prop-one::before {
+  content: '🍢';
+}
+
+.map-shell[data-theme='분식'] .prop-two::before {
+  content: '🍜';
+}
+
+.map-shell[data-theme='분식'] .prop-three::before {
+  content: '🥟';
+}
+
+.map-shell[data-theme='아시아음식'] .prop-one::before {
+  content: '🥘';
+}
+
+.map-shell[data-theme='아시아음식'] .prop-two::before {
+  content: '🍛';
+}
+
+.map-shell[data-theme='아시아음식'] .prop-three::before {
+  content: '🥢';
+}
+
+.map-info {
+  width: 230px;
+  padding: 15px 16px 13px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+
+.map-info strong {
+  display: inline-block;
+  max-width: 155px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  vertical-align: middle;
+}
+
+.map-info .info-rating {
+  float: right;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.map-info-meta {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  margin-top: 5px;
+  color: #777168;
+  font-size: 10px;
+}
+
+.map-info p {
+  margin: 6px 0 0;
+  color: #777168;
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.map-error {
+  display: grid;
+  place-content: center;
+  height: 100%;
+  padding: 30px;
+  text-align: center;
+  color: #6d675d;
+  background: radial-gradient(circle at center, #fff 0, #eee9df 70%);
+}
+
+.map-error strong {
+  color: var(--ink);
+  font-size: 20px;
+}
+
+.map-error p {
+  font-size: 13px;
+}
+
+.mobile-list-button {
+  display: none;
+}
+
+.mobile-panel-heading {
+  display: contents;
+}
+
+.mobile-panel-close {
+  display: none;
+}
+
+.list-drag-handle {
+  display: none;
+}
+
+.place-dialog {
+  width: min(430px, calc(100% - 32px));
+  padding: 29px;
+  border: 0;
+  border-radius: 22px;
+  color: var(--ink);
+  background: linear-gradient(155deg, #fffdf9, var(--accent-soft));
+  box-shadow: 0 24px 80px rgb(31 27 20 / 30%);
+}
+
+.dialog-drag-handle {
+  display: none;
+}
+
+.place-dialog[data-category='한식'] {
+  --accent: #9fc8ae;
+  --accent-dark: #537763;
+  --accent-soft: #e3f1e7;
+}
+
+.place-dialog[data-category='중식'] {
+  --accent: #efaaa8;
+  --accent-dark: #9c5b5b;
+  --accent-soft: #fde3e1;
+}
+
+.place-dialog[data-category='일식'] {
+  --accent: #bbb6df;
+  --accent-dark: #6d678f;
+  --accent-soft: #ebe9f8;
+}
+
+.place-dialog[data-category='양식'] {
+  --accent: #e8c587;
+  --accent-dark: #886c3f;
+  --accent-soft: #faecd2;
+}
+
+.place-dialog[data-category='간식'] {
+  --accent: #efbd81;
+  --accent-dark: #946534;
+  --accent-soft: #fff0d9;
+}
+
+.place-dialog[data-category='분식'] {
+  --accent: #e98f78;
+  --accent-dark: #9b5141;
+  --accent-soft: #fde5dc;
+}
+
+.place-dialog[data-category='아시아음식'] {
+  --accent: #9eb9a1;
+  --accent-dark: #526e55;
+  --accent-soft: #e4efe3;
+}
+
+.place-dialog::backdrop {
+  background: rgb(35 31 25 / 48%);
+  backdrop-filter: blur(3px);
+}
+
+.dialog-close {
+  position: absolute;
+  top: 14px;
+  right: 15px;
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  color: #898278;
+  background: #f3efe8;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.dialog-list-button {
+  display: none;
+}
+
+.dialog-category {
+  margin: 0 42px 6px 0;
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .08em;
+}
+
+.place-dialog h2 {
+  margin: 0 40px 14px 0;
+  font-size: 24px;
+  line-height: 1.35;
+  letter-spacing: -.04em;
+}
+
+.dialog-rating {
+  display: flex;
+  align-items: baseline;
+  gap: 5px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  color: var(--accent-dark);
+  background: rgb(255 255 255 / 68%);
+}
+
+.dialog-rating>span {
+  font-size: 17px;
+}
+
+.dialog-rating strong {
+  font: 700 20px 'DM Sans';
+}
+
+.dialog-rating small {
+  margin-left: 4px;
+  color: #9c7d70;
+  font-size: 10px;
+}
+
+.place-details {
+  margin: 20px 0 0;
+}
+
+.place-details div {
+  display: grid;
+  grid-template-columns: 44px 1fr;
+  gap: 8px;
+  padding: 7px 0;
+}
+
+.place-details dt {
+  color: #aaa298;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.place-details dd {
+  margin: 0;
+  color: #5f5a52;
+  font-size: 12px;
+  line-height: 1.55;
+}
+
+.dialog-help {
+  margin: 18px 0 11px;
+  color: #989187;
+  font-size: 10px;
+  line-height: 1.6;
+}
+
+.kakao-review-link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  width: 100%;
+  padding: 13px 16px;
+  border-radius: 11px;
+  color: #201d17;
+  background: #fee500;
+  font-size: 13px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.kakao-review-link:hover {
+  background: #f4dd00;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (max-width: 900px) {
+  #app {
+    grid-template-columns: 350px 1fr;
+  }
+
+  .sidebar {
+    padding-inline: 20px;
+  }
+}
+
+@media (max-width: 760px),
+(pointer: coarse) and (max-width: 1366px) {
+  #app {
+    display: block;
+    height: 100vh;
+    height: 100dvh;
+  }
+
+  .map-shell {
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    min-height: 360px;
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: auto 0 0;
+    height: var(--list-sheet-height, 46dvh);
+    max-height: min(66dvh, calc(100dvh - 12px));
+    padding: 14px 18px calc(12px + env(safe-area-inset-bottom));
+    border: 0;
+    border-radius: 22px 22px 0 0;
+    transform: translateY(calc(100% + 12px));
+    transition: transform .28s ease;
+    box-shadow: 0 -12px 40px rgb(42 37 28 / 18%);
+    will-change: transform;
+  }
+
+  .card-top {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .card-top strong {
+    max-width: 100%;
+  }
+
+  .rating {
+    white-space: nowrap;
+  }
+
+  .sidebar.is-open {
+    transform: translateY(0);
+  }
+
+  .sidebar.is-dragging {
+    transition: none;
+    user-select: none;
+  }
+
+  .list-drag-handle {
+    position: relative;
+    flex: 0 0 auto;
+    display: block;
+    width: 64px;
+    height: 18px;
+    margin: -8px auto 6px;
+    touch-action: none;
+    cursor: ns-resize;
+  }
+
+  .list-drag-handle::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: #c9c2b8;
+    transform: translateX(-50%);
+  }
+
+  .list-drag-handle:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 1px;
+  }
+
+  .brand-mark,
+  .intro,
+  .sidebar-footer {
+    display: none;
+  }
+
+  .mobile-panel-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 10px;
+  }
+
+  .brand {
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: 18px;
+  }
+
+  .mobile-panel-close {
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .mobile-panel-close span {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  .search-form {
+    margin-block: 11px 15px;
+  }
+
+  .map-caption {
+    top: max(12px, env(safe-area-inset-top));
+    left: 12px;
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+
+  .map-top-controls {
+    top: max(12px, env(safe-area-inset-top));
+    right: 12px;
+  }
+
+  .home-button {
+    padding: 9px 11px;
+  }
+
+  .map-category-tabs {
+    top: 62px;
+    left: 10px;
+    max-width: calc(100% - 20px);
+    gap: 3px;
+    padding: 4px;
+    scroll-padding-inline: 4px;
+  }
+
+  .map-category-tabs button {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+
+  .mobile-list-button {
+    display: block;
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translateX(-50%);
+    min-height: 46px;
+    padding: 12px 21px;
+    border: 0;
+    border-radius: 24px;
+    color: white;
+    background: var(--ink);
+    box-shadow: 0 7px 22px rgb(30 28 22 / 25%);
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .sidebar.is-open+.map-shell .mobile-list-button {
+    display: none;
+  }
+
+  .place-dialog.is-open {
+    position: fixed;
+    z-index: 12;
+    inset: auto 0 0;
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: none;
+    height: var(--sheet-height, 60dvh);
+    min-height: 30dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 32px 21px calc(22px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: linear-gradient(155deg, #fffdf9, var(--accent-soft));
+  }
+
+  .place-dialog.is-dragging {
+    transition: none;
+    user-select: none;
+  }
+
+  .place-dialog::backdrop {
+    background: rgb(35 31 25 / 5%);
+    backdrop-filter: none;
+  }
+
+  .dialog-drag-handle {
+    position: sticky;
+    top: -24px;
+    z-index: 2;
+    display: block;
+    width: 64px;
+    height: 18px;
+    margin: -24px auto 10px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    touch-action: none;
+    cursor: ns-resize;
+  }
+
+  .dialog-drag-handle::before {
+    content: '';
+    position: absolute;
+    top: 7px;
+    left: 50%;
+    width: 38px;
+    height: 4px;
+    border-radius: 4px;
+    background: #c9c2b8;
+    transform: translateX(-50%);
+  }
+
+  .dialog-drag-handle:focus-visible {
+    outline: 2px solid var(--accent-dark);
+    outline-offset: 1px;
+  }
+
+  .place-dialog .dialog-close {
+    position: absolute;
+    top: 18px;
+    right: 16px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    font-size: 22px;
+  }
+
+  .place-dialog .dialog-close::after {
+    content: none;
+  }
+
+  .place-dialog .dialog-list-button {
+    position: absolute;
+    top: 18px;
+    right: 58px;
+    display: inline-flex;
+    align-items: center;
+    min-height: 34px;
+    padding: 7px 11px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--accent-dark);
+    background: white;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .place-dialog .dialog-list-button:focus-visible {
+    outline: 3px solid color-mix(in srgb, var(--accent) 65%, white);
+    outline-offset: 2px;
+  }
+}
+
+@media (max-width: 380px) {
+  .map-caption {
+    max-width: calc(100% - 104px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .map-category-tabs button {
+    padding-inline: 10px;
+    font-size: 11px;
+  }
+
+  .sidebar {
+    padding-inline: 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition: none !important;
+  }
+}
+
+.place-dialog.showing-reviews {
+  width: min(430px, calc(100% - 24px));
+  height: min(88vh, 820px);
+  max-height: 88vh;
+  padding: 16px;
+  overflow: hidden;
+  background: #fffdf9;
+}
+
+@media (min-width: 761px) and (pointer: fine), (min-width: 761px) and (pointer: none), (min-width: 1367px) {
+  .place-dialog.is-open {
+    position: fixed;
+    z-index: 12;
+    top: var(--dialog-y, 50%);
+    left: var(--dialog-x, 50%);
+    transform: translate(-50%, -50%);
+  }
+
+  .dialog-drag-handle {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    z-index: 3;
+    display: block;
+    width: 120px;
+    height: 16px;
+    transform: translateX(-50%);
+    cursor: grab;
+    touch-action: none;
+  }
+
+  .dialog-drag-handle::before {
+    content: '';
+    position: absolute;
+    top: 6px;
+    left: 50%;
+    width: 48px;
+    height: 4px;
+    border-radius: 4px;
+    background: #b9b1a7;
+    transform: translateX(-50%);
+  }
+
+  .dialog-drag-handle:active { cursor: grabbing; }
+  .dialog-drag-handle:focus-visible { outline: 2px solid #537763; }
+}
+
+.place-dialog.showing-reviews> :not(.review-view):not(.dialog-close):not(.dialog-drag-handle) {
+  display: none;
+}
+
+.place-dialog.showing-reviews .dialog-close {
+  z-index: 2;
+}
+
+.review-view {
+  display: none;
+}
+
+.showing-reviews .review-view {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  gap: 8px;
+  height: 100%;
+}
+
+.review-back {
+  justify-self: start;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: #f3efe8;
+  color: #625b55;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.review-frame-viewport {
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 1px solid #e7e1d8;
+  border-radius: 8px;
+  background: white;
+}
+
+.review-view iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+}
+
+.review-external {
+  justify-self: end;
+  color: #746b5e;
+  font-size: 12px;
+}
+
+@media (max-width: 760px),
+(pointer: coarse) and (max-width: 1366px) {
+  .place-dialog.is-open.showing-reviews {
+    position: fixed;
+    z-index: 12;
+    inset: auto 0 0;
+    width: 100%;
+    height: var(--sheet-height, 60dvh);
+    min-height: 30dvh;
+    max-height: 100dvh;
+    margin: 0;
+    padding: 32px 12px calc(12px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0;
+  }
+
+  /* Clip the bottom strip when Kakao displays its fixed mobile app banner. */
+  .review-frame-viewport iframe {
+    height: calc(100% + 96px);
+  }
+
+}
+
+
+.visitor-counter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  max-width: 420px;
+  margin: 24px auto;
+  padding: 20px 24px;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #1f2937;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.visitor-item {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.visitor-label {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.visitor-item strong {
+  font-size: 28px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.visitor-divider {
+  width: 1px;
+  height: 44px;
+  background: #e5e7eb;
+}
+
+@media (max-width: 480px) {
+  .visitor-counter {
+    gap: 16px;
+    margin: 16px;
+    padding: 16px;
+  }
+
+  .visitor-item strong {
+    font-size: 23px;
+  }
+}
+
+.marker-rating {
+  display: block;
+  padding: 2px 7px;
+  border: 1px solid #c8c8c8;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.marker-name {
+  display: block;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow: 0 1px 3px rgb(0 0 0 / 25%);
+  color: #222;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  white-space: nowrap;
+  pointer-events: none;
+}

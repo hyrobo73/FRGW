@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ko" data-city="yangyang">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#fcfaf6" />
+  <meta name="description" content="강원도 양양군 맛집을 카테고리별로 살펴보는 지도" />
+  <title>양양 맛집 지도</title>
+  <script type="module" crossorigin src="/assets/yangyang-B-wTlJbO.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/yangyang-CcNQS13l.css">
+</head>
+
+<body>
+  <div id="app">
+    <aside id="restaurant-panel" class="sidebar" aria-label="양양 맛집 검색 및 목록">
+      <div id="list-drag-handle" class="list-drag-handle" role="separator" aria-label="목록 패널 크기 조절" tabindex="0"></div>
+      <div class="mobile-panel-heading">
+        <header class="brand">
+          <div class="brand-mark" aria-hidden="true">양양</div>
+          <div>
+            <p class="eyebrow">YANGYANG FOOD MAP</p>
+            <h1>양양 맛집 지도</h1>
+          </div>
+        </header>
+        <button id="mobile-list-close" class="mobile-panel-close" type="button" aria-controls="restaurant-panel"
+          aria-expanded="false">지도 보기 <span aria-hidden="true">↓</span></button>
+      </div>
+      <p class="intro">강원도 양양의 좋은 한 끼를 취향에 따라 지도 위에서 발견해 보세요.</p>
+      <form id="search-form" class="search-form">
+        <label class="sr-only" for="search-input">맛집 검색</label>
+        <span class="search-icon" aria-hidden="true"></span>
+        <input id="search-input" type="search" placeholder="식당명 또는 주소 검색" autocomplete="off" />
+        <button type="submit">검색</button>
+      </form>
+      <div class="list-heading">
+        <div>
+          <p id="result-label" class="result-label">전체 맛집</p><strong id="result-count">불러오는 중</strong>
+        </div>
+        <button id="location-button" class="location-button" type="button" title="내 위치로 이동" aria-label="내 위치로 이동"><span
+            aria-hidden="true">◎</span> 내 위치</button>
+      </div>
+      <div id="status" class="status" role="status" aria-live="polite">지도를 준비하고 있어요.</div>
+      <ul id="restaurant-list" class="restaurant-list" aria-label="양양 맛집 목록"></ul>
+
+      <section class="map-visitor-stats" aria-label="양양 지도 방문자 통계" data-page-id="yangyang">
+        <div><span>오늘 방문</span><strong id="today-visitors">-</strong></div>
+        <div><span>누적 방문</span><strong id="total-visitors">-</strong></div>
+      </section>
+
+      <footer class="sidebar-footer">장소 및 지도 정보 제공 · Kakao Maps</footer>
+    </aside>
+
+    <main class="map-shell" data-theme="전체">
+      <div class="map-top-controls">
+        <a class="home-button" href="./index.html" aria-label="강원도 맛집지도 홈으로 돌아가기" title="홈으로 돌아가기">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M3 10.5 12 3l9 7.5" />
+            <path d="M5.5 9.5V21h13V9.5" />
+            <path d="M9.5 21v-6h5v6" />
+          </svg>
+          <span>홈</span>
+        </a>
+        <div id="map-type-buttons" class="map-type-buttons" role="group" aria-label="지도 유형">
+          <button type="button" data-map-type="ROADMAP" aria-pressed="true">일반</button>
+          <button type="button" data-map-type="HYBRID" aria-pressed="false">항공</button>
+        </div>
+      </div>
+      <div id="map" aria-label="강원도 양양군 맛집 지도"></div>
+      <div class="map-caption"><span></span><strong>강원도 양양군</strong> 맛집을 둘러보는 중</div>
+      <nav id="category-tabs" class="map-category-tabs" aria-label="음식 카테고리">
+        <button type="button" class="is-active" data-category="전체" aria-pressed="true"><span
+            aria-hidden="true">🍽️</span>전체</button>
+        <button type="button" data-category="한식" aria-pressed="false"><span aria-hidden="true">🍚</span>한식</button>
+        <button type="button" data-category="중식" aria-pressed="false"><span aria-hidden="true">🏮</span>중식</button>
+        <button type="button" data-category="일식" aria-pressed="false"><span aria-hidden="true">🍣</span>일식</button>
+        <button type="button" data-category="양식" aria-pressed="false"><span aria-hidden="true">🥖</span>양식</button>
+        <button type="button" data-category="간식" aria-pressed="false"><span aria-hidden="true">🍰</span>간식</button>
+        <button type="button" data-category="분식" aria-pressed="false"><span aria-hidden="true">🍢</span>분식</button>
+        <button type="button" data-category="아시아음식" aria-pressed="false"><span
+            aria-hidden="true">🥘</span>아시아음식</button>
+      </nav>
+      <div class="theme-props" aria-hidden="true"><span class="prop-one"></span><span class="prop-two"></span><span
+          class="prop-three"></span></div>
+      <button id="mobile-list-button" class="mobile-list-button" type="button" aria-controls="restaurant-panel"
+        aria-expanded="false">목록 보기</button>
+    </main>
+  </div>
+
+  <section id="place-dialog" class="place-dialog" role="dialog" aria-modal="false" aria-labelledby="dialog-name" hidden>
+    <div id="dialog-drag-handle" class="dialog-drag-handle" role="separator" aria-label="상세 패널 크기 조절" tabindex="0">
+    </div>
+    <button id="dialog-close" class="dialog-close" type="button" aria-label="팝업 닫기">×</button>
+    <button id="dialog-list-button" class="dialog-list-button" type="button" aria-controls="restaurant-panel">목록
+      보기</button>
+    <p id="dialog-category" class="dialog-category"></p>
+    <h2 id="dialog-name"></h2>
+    <div class="dialog-rating"><span aria-hidden="true">★</span> <strong id="dialog-rating"></strong><small>맛집정보
+        평점</small></div>
+    <dl class="place-details">
+      <div>
+        <dt>주소</dt>
+        <dd id="dialog-address"></dd>
+      </div>
+      <div id="dialog-phone-row">
+        <dt>전화</dt>
+        <dd id="dialog-phone"></dd>
+      </div>
+    </dl>
+    <p id="dialog-help" class="dialog-help">카카오 평점과 방문자 리뷰는 카카오맵 상세 페이지에서 확인할 수 있어요.</p>
+    <a id="dialog-kakao-link" class="kakao-review-link" href="#">카카오맵 평점·리뷰 보기
+      <span aria-hidden="true">↗</span></a>
+    <section class="review-view" aria-label="카카오맵 리뷰">
+      <button id="review-back" class="review-back" type="button">? 맛집 정보로</button>
+      <div class="review-frame-viewport">
+        <iframe id="review-frame" title="카카오맵 장소 리뷰" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+      </div>
+      <a class="review-external" href="#" target="_blank" rel="noopener noreferrer">페이지가 표시되지 않으면 카카오맵에서 열기</a>
+    </section>
+  </section>
+</body>
+
+</html>
