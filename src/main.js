@@ -1,12 +1,19 @@
 import './style.css';
 import yangyangCoordinates from './data/favorite_restaurants_YYG.json';
+import sokchoCoordinates from './data/favorite_restaurants_SKC.json';
+import gangneungCoordinates from './data/favorite_restaurants_GNG.json';
 import { createConfiguredMap, fitMapToPlaces, loadKakaoMaps } from './map.js';
 import { findPlaceDetails } from './places.js';
 import { createMarkerManager } from './markers.js';
 import { setupRoadview } from './roadview.js';
 import { getCurrentPosition, showCurrentPosition } from './geolocation.js';
 
-const appConfig = { cityName: '양양군', source: 'favorite_restaurants_YYG.json', coordinates: yangyangCoordinates, map: { center: { lat: 38.075, lng: 128.619 }, level: 9 } };
+const cityConfigs = {
+  yangyang: { cityName: '양양군', coordinates: yangyangCoordinates, map: { center: { lat: 38.075, lng: 128.619 }, level: 9 } },
+  sokcho: { cityName: '속초시', coordinates: sokchoCoordinates, map: { center: { lat: 38.207, lng: 128.591 }, level: 8 } },
+  gangneung: { cityName: '강릉시', coordinates: gangneungCoordinates, map: { center: { lat: 37.7519, lng: 128.8761 }, level: 9 } },
+};
+const appConfig = cityConfigs[document.documentElement.dataset.city] || cityConfigs.yangyang;
 
 const elements = {
   map: document.querySelector('#map'),

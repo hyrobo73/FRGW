@@ -6,6 +6,8 @@ export default {
       input: {
         index: resolve('index.html'),
         yangyang: resolve('resto_YYG.html'),
+        sokcho: resolve('resto_SKC.html'),
+        gangneung: resolve('resto_GNG.html'),
       },
     },
   },

@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="ko" data-city="gwangju">
+<html lang="ko" data-city="sokcho">
 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#fcfaf6" />
-  <meta name="description" content="경기도 광주시 맛집을 카테고리별로 살펴보는 지도" />
-  <title>광주 맛집 지도</title>
+  <meta name="description" content="강원도 속초시 맛집을 카테고리별로 살펴보는 지도" />
+  <title>속초 맛집 지도</title>
 </head>
 
 <body>
   <div id="app">
-    <aside id="restaurant-panel" class="sidebar" aria-label="광주 맛집 검색 및 목록">
+    <aside id="restaurant-panel" class="sidebar" aria-label="속초 맛집 검색 및 목록">
       <div id="list-drag-handle" class="list-drag-handle" role="separator" aria-label="목록 패널 크기 조절" tabindex="0"></div>
       <div class="mobile-panel-heading">
         <header class="brand">
-          <div class="brand-mark" aria-hidden="true">광주</div>
+          <div class="brand-mark" aria-hidden="true">속초</div>
           <div>
-            <p class="eyebrow">GWANGJU FOOD MAP</p>
-            <h1>광주 맛집 지도</h1>
+            <p class="eyebrow">SOKCHO FOOD MAP</p>
+            <h1>속초 맛집 지도</h1>
           </div>
         </header>
         <button id="mobile-list-close" class="mobile-panel-close" type="button" aria-controls="restaurant-panel"
           aria-expanded="false">지도 보기 <span aria-hidden="true">↓</span></button>
       </div>
-      <p class="intro">경기도 광주의 좋은 한 끼를 취향에 따라 지도 위에서 발견해 보세요.</p>
+      <p class="intro">강원도 속초의 좋은 한 끼를 취향에 따라 지도 위에서 발견해 보세요.</p>
       <form id="search-form" class="search-form">
         <label class="sr-only" for="search-input">맛집 검색</label>
         <span class="search-icon" aria-hidden="true"></span>
@@ -39,9 +39,9 @@
             aria-hidden="true">◎</span> 내 위치</button>
       </div>
       <div id="status" class="status" role="status" aria-live="polite">지도를 준비하고 있어요.</div>
-      <ul id="restaurant-list" class="restaurant-list" aria-label="광주 맛집 목록"></ul>
+      <ul id="restaurant-list" class="restaurant-list" aria-label="속초 맛집 목록"></ul>
 
-      <section class="map-visitor-stats" aria-label="광주 지도 방문자 통계" data-page-id="gwangju">
+      <section class="map-visitor-stats" aria-label="속초 지도 방문자 통계" data-page-id="sokcho">
         <div><span>오늘 방문</span><strong id="today-visitors">-</strong></div>
         <div><span>누적 방문</span><strong id="total-visitors">-</strong></div>
       </section>
@@ -52,7 +52,7 @@
 
     <main class="map-shell" data-theme="전체">
       <div class="map-top-controls">
-        <a class="home-button" href="/" aria-label="경기도 맛집지도 홈으로 돌아가기" title="홈으로 돌아가기">
+        <a class="home-button" href="./index.html" aria-label="강원도 맛집지도 홈으로 돌아가기" title="홈으로 돌아가기">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path d="M3 10.5 12 3l9 7.5" />
             <path d="M5.5 9.5V21h13V9.5" />
@@ -65,8 +65,8 @@
           <button type="button" data-map-type="HYBRID" aria-pressed="false">항공</button>
         </div>
       </div>
-      <div id="map" aria-label="경기도 광주시 맛집 지도"></div>
-      <div class="map-caption"><span></span><strong>경기도 광주시</strong> 맛집을 둘러보는 중</div>
+      <div id="map" aria-label="강원도 속초시 맛집 지도"></div>
+      <div class="map-caption"><span></span><strong>강원도 속초시</strong> 맛집을 둘러보는 중</div>
       <nav id="category-tabs" class="map-category-tabs" aria-label="음식 카테고리">
         <button type="button" class="is-active" data-category="전체" aria-pressed="true"><span
             aria-hidden="true">🍽️</span>전체</button>
