@@ -23,6 +23,8 @@ const elements = {
   resultLabel: document.querySelector('#result-label'),
   searchForm: document.querySelector('#search-form'),
   searchInput: document.querySelector('#search-input'),
+  sortOrder: document.querySelector('#sort-order'),
+  minReviews: document.querySelector('#min-reviews'),
   locationButton: document.querySelector('#location-button'),
   mobileListButton: document.querySelector('#mobile-list-button'),
   mobileListClose: document.querySelector('#mobile-list-close'),
@@ -50,9 +52,12 @@ const elements = {
 
 const state = {
   allPlaces: [],
+  filteredPlaces: [],
   visiblePlaces: [],
   category: '전체',
   query: '',
+  sortOrder: 'rating',
+  minReviews: 0,
   map: null,
   markerManager: null,
   roadview: null,
@@ -132,13 +137,12 @@ function createListItem(place, index) {
   const meta = escapeHtml([place.category, place.phone].filter(Boolean).join(' · '));
   const reviewCount = Number(place.reviewCount);
   const reviewLabel = place.reviewCount != null && place.reviewCount !== '' && Number.isFinite(reviewCount)
-    ? `<span class="review-count">리뷰 ${reviewCount.toLocaleString('ko-KR')}건</span>`
-    : '';
+    ? `리뷰 ${reviewCount.toLocaleString('ko-KR')}건` : '리뷰 수 정보 없음';
   item.innerHTML = `
     <button type="button" aria-label="${safeName} ${isMobileLayout() ? '카카오맵 리뷰 보기' : '상세정보 보기'}">
       <span class="rank">${String(index + 1).padStart(2, '0')}</span>
       <span class="card-content">
-        <span class="card-top"><strong>${safeName}</strong><span class="rating"><span aria-hidden="true">★</span> ${place.rating.toFixed(2)}${reviewLabel}</span></span>
+        <span class="card-top"><strong>${safeName}</strong><span class="rating"><span aria-hidden="true">★</span> ${place.rating.toFixed(2)}<span class="review-count">${reviewLabel}</span></span></span>
         <span class="address">${safeAddress}</span>
         <span class="category">${meta}</span>
       </span>
@@ -157,17 +161,37 @@ function createListItem(place, index) {
   return item;
 }
 
+function updatePlacesInView() {
+  const bounds = state.map.getBounds();
+  const center = state.map.getCenter();
+  const distance = (place) => {
+    const radians = Math.PI / 180;
+    const latDelta = (place.lat - center.getLat()) * radians;
+    const lngDelta = (place.lng - center.getLng()) * radians;
+    return Math.sin(latDelta / 2) ** 2 + Math.cos(center.getLat() * radians)
+      * Math.cos(place.lat * radians) * Math.sin(lngDelta / 2) ** 2;
+  };
+  state.visiblePlaces = state.filteredPlaces.filter((place) =>
+    bounds.contain(new kakao.maps.LatLng(place.lat, place.lng)));
+  state.visiblePlaces.sort((a, b) => {
+    if (state.sortOrder === 'distance') return distance(a) - distance(b);
+    if (state.sortOrder === 'reviews') return (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0) || b.rating - a.rating;
+    return b.rating - a.rating || (Number(b.reviewCount) || 0) - (Number(a.reviewCount) || 0);
+  });
+  elements.list.replaceChildren(...state.visiblePlaces.map(createListItem));
+  elements.count.textContent = `${state.visiblePlaces.length}곳`;
+  if (!state.visiblePlaces.length) setStatus('현재 지도 영역에 조건에 맞는 맛집이 없어요.', 'empty');
+  else setStatus();
+}
+
 function renderPlaces(places, { fit = true } = {}) {
   cancelPendingMapFit?.();
   cancelPendingMapFit = null;
-  state.visiblePlaces = places;
-  elements.list.replaceChildren(...places.map(createListItem));
-  elements.count.textContent = `${places.length}곳`;
+  state.filteredPlaces = places;
   state.markerManager.render(places);
   state.roadview?.setPlaces(places);
   if (fit) cancelPendingMapFit = fitMapToPlaces(state.map, places);
-  if (!places.length) setStatus('조건에 맞는 맛집을 찾지 못했어요.', 'empty');
-  else setStatus();
+  updatePlacesInView();
 }
 
 function applyFilters({ fit = true } = {}) {
@@ -187,7 +211,9 @@ function applyFilters({ fit = true } = {}) {
       || address.includes(token)
       || kakaoCategory.includes(token)
       || lotAddress.includes(token));
-    return categoryMatches && queryMatches;
+    const reviewsMatch = state.minReviews === 0 || (place.reviewCount != null && place.reviewCount !== ''
+      && Number(place.reviewCount) >= state.minReviews);
+    return categoryMatches && queryMatches && reviewsMatch;
   });
   elements.resultLabel.textContent = state.query ? `${state.category} · “${state.query}”` : `${state.category} 맛집`;
   renderPlaces(places, { fit });
@@ -201,7 +227,9 @@ function updateDialog(place, { preserveReviewView = false } = {}) {
   elements.dialog.dataset.category = place.category || '전체';
   elements.dialogCategory.textContent = place.category || '음식점';
   elements.dialogName.textContent = place.name;
-  elements.dialogRating.textContent = place.rating?.toFixed(2) || '정보 없음';
+  const reviewCount = place.reviewCount != null && place.reviewCount !== '' && Number.isFinite(Number(place.reviewCount))
+    ? `리뷰 ${Number(place.reviewCount).toLocaleString('ko-KR')}건` : '리뷰 수 정보 없음';
+  elements.dialogRating.textContent = `${place.rating?.toFixed(2) || '정보 없음'} · ${reviewCount}`;
   elements.dialogAddress.textContent = place.address || '주소 정보 없음';
   elements.dialogPhone.textContent = place.phone || '';
   elements.dialogPhoneRow.hidden = !place.phone;
@@ -275,6 +303,14 @@ async function loadRestaurants() {
 }
 
 function bindEvents() {
+  elements.sortOrder.addEventListener('change', () => {
+    state.sortOrder = elements.sortOrder.value;
+    updatePlacesInView();
+  });
+  elements.minReviews.addEventListener('change', () => {
+    state.minReviews = Math.max(0, Number(elements.minReviews.value) || 0);
+    applyFilters({ fit: false });
+  });
   const categoryTabs = document.querySelector('#category-tabs');
   ['touchstart', 'touchmove', 'touchend', 'touchcancel'].forEach((type) => {
     categoryTabs.addEventListener(type, (event) => event.stopPropagation(), { passive: true });
@@ -325,6 +361,7 @@ function bindEvents() {
   kakao.maps.event.addListener(state.map, 'zoom_changed', () => {
     mapZoomSlider.value = String(state.map.getLevel());
   });
+  kakao.maps.event.addListener(state.map, 'idle', updatePlacesInView);
 
   elements.mobileListButton.addEventListener('click', () => setMobileListOpen(true));
   elements.mobileListClose.addEventListener('click', () => setMobileListOpen(false));

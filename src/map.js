@@ -9,7 +9,7 @@ export function loadKakaoMaps(apiKey) {
 
   return new Promise((resolve, reject) => {
     const script = document.createElement('script');
-    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(apiKey)}&libraries=services&autoload=false`;
+    script.src = `https://dapi.kakao.com/v2/maps/sdk.js?appkey=${encodeURIComponent(apiKey)}&libraries=services,clusterer&autoload=false`;
     script.async = true;
     script.addEventListener('load', () => window.kakao.maps.load(resolve), { once: true });
     script.addEventListener('error', () => reject(new Error('Kakao Maps SDK를 불러오지 못했습니다.')), { once: true });

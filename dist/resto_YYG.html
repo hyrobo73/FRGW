@@ -7,8 +7,8 @@
   <meta name="theme-color" content="#fcfaf6" />
   <meta name="description" content="강원도 양양군 맛집을 카테고리별로 살펴보는 지도" />
   <title>양양 맛집 지도</title>
-  <script type="module" crossorigin src="/assets/main-CozEF5gw.js"></script>
-  <link rel="stylesheet" crossorigin href="/assets/main-CcNQS13l.css">
+  <script type="module" crossorigin src="/assets/main-D70OZUNY.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-wJWlPvOY.css">
 </head>
 
 <body>
@@ -33,6 +33,24 @@
         <input id="search-input" type="search" placeholder="식당명 또는 주소 검색" autocomplete="off" />
         <button type="submit">검색</button>
       </form>
+      <div class="list-controls">
+        <label for="sort-order">정렬
+          <select id="sort-order">
+            <option value="rating">평점순</option>
+            <option value="distance">거리순 (지도 중심)</option>
+            <option value="reviews">리뷰 많은 순</option>
+          </select>
+        </label>
+        <label for="min-reviews">최소 리뷰 수
+          <select id="min-reviews">
+            <option value="0">전체</option>
+            <option value="10">10건 이상</option>
+            <option value="50">50건 이상</option>
+            <option value="100">100건 이상</option>
+            <option value="500">500건 이상</option>
+          </select>
+        </label>
+      </div>
       <div class="list-heading">
         <div>
           <p id="result-label" class="result-label">전체 맛집</p><strong id="result-count">불러오는 중</strong>

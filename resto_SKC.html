@@ -31,6 +31,24 @@
         <input id="search-input" type="search" placeholder="식당명 또는 주소 검색" autocomplete="off" />
         <button type="submit">검색</button>
       </form>
+      <div class="list-controls">
+        <label for="sort-order">정렬
+          <select id="sort-order">
+            <option value="rating">평점순</option>
+            <option value="distance">거리순 (지도 중심)</option>
+            <option value="reviews">리뷰 많은 순</option>
+          </select>
+        </label>
+        <label for="min-reviews">최소 리뷰 수
+          <select id="min-reviews">
+            <option value="0">전체</option>
+            <option value="10">10건 이상</option>
+            <option value="50">50건 이상</option>
+            <option value="100">100건 이상</option>
+            <option value="500">500건 이상</option>
+          </select>
+        </label>
+      </div>
       <div class="list-heading">
         <div>
           <p id="result-label" class="result-label">전체 맛집</p><strong id="result-count">불러오는 중</strong>

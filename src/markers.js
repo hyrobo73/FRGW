@@ -36,10 +36,12 @@ export function createMarkerImage(category, cache) {
 }
 
 export function createMarkerLabels(position, place, showRatings = true) {
+  const reviewCount = place.reviewCount != null && place.reviewCount !== '' && Number.isFinite(Number(place.reviewCount))
+    ? `리뷰 ${Number(place.reviewCount).toLocaleString('ko-KR')}건` : '리뷰 수 정보 없음';
   const ratingOverlay = showRatings && Number.isFinite(place.rating) && place.rating > 0
     ? new kakao.maps.CustomOverlay({
       position,
-      content: `<span class="marker-rating" aria-label="평점 ${place.rating.toFixed(1)}점">★ ${place.rating.toFixed(1)}</span>`,
+      content: `<span class="marker-rating" aria-label="평점 ${place.rating.toFixed(1)}점, ${reviewCount}">★ ${place.rating.toFixed(1)} · ${reviewCount}</span>`,
       yAnchor: 2.8,
       zIndex: 3,
     })
@@ -62,6 +64,12 @@ export function createMarkerManager(map, onSelect, { showRatings = false } = {})
   const markers = new Map();
   const markerImages = new Map();
   const infoWindow = new kakao.maps.InfoWindow({ zIndex: 10 });
+  const clusterer = new kakao.maps.MarkerClusterer({
+    map,
+    averageCenter: true,
+    minLevel: 4,
+    gridSize: 60,
+  });
 
   function updateLabels() {
     const level = map.getLevel();
@@ -71,6 +79,7 @@ export function createMarkerManager(map, onSelect, { showRatings = false } = {})
   kakao.maps.event.addListener(map, 'zoom_changed', updateLabels);
 
   function clear() {
+    clusterer.clear();
     markers.forEach(({ marker, ratingOverlay, nameOverlay }) => {
       marker.setMap(null);
       ratingOverlay?.setMap(null);
@@ -83,10 +92,11 @@ export function createMarkerManager(map, onSelect, { showRatings = false } = {})
   function open(place) {
     const entry = markers.get(place.id);
     if (!entry) return;
-    const rating = place.rating ? `<span class="info-rating">★ ${place.rating.toFixed(2)}</span>` : '';
-    const reviewCount = Number.isFinite(Number(place.reviewCount)) ? Number(place.reviewCount).toLocaleString('ko-KR') : '-';
+    const reviewCount = place.reviewCount != null && place.reviewCount !== '' && Number.isFinite(Number(place.reviewCount))
+      ? `리뷰 ${Number(place.reviewCount).toLocaleString('ko-KR')}건` : '리뷰 수 정보 없음';
+    const rating = place.rating ? `<span class="info-rating">★ ${place.rating.toFixed(2)} · ${reviewCount}</span>` : '';
     const category = escapeHtml(place.category || '카테고리 미분류');
-    const content = `<div class="map-info"><strong>${escapeHtml(place.name)}</strong>${rating}<div class="map-info-meta"><span>${category}</span><span>리뷰 ${reviewCount}개</span></div><p>${escapeHtml(place.address)}</p></div>`;
+    const content = `<div class="map-info"><strong>${escapeHtml(place.name)}</strong>${rating}<div class="map-info-meta"><span>${category}</span></div><p>${escapeHtml(place.address)}</p></div>`;
     infoWindow.setContent(content);
     infoWindow.open(map, entry.marker);
     const position = entry.marker.getPosition();
@@ -98,7 +108,6 @@ export function createMarkerManager(map, onSelect, { showRatings = false } = {})
     clear();
     places.forEach((place) => {
       const marker = new kakao.maps.Marker({
-        map,
         position: new kakao.maps.LatLng(place.lat, place.lng),
         image: createMarkerImage(place.category, markerImages),
         title: place.name,
@@ -110,6 +119,7 @@ export function createMarkerManager(map, onSelect, { showRatings = false } = {})
       const labels = createMarkerLabels(marker.getPosition(), place, showRatings);
       markers.set(place.id, { marker, place, ...labels });
     });
+    clusterer.addMarkers([...markers.values()].map(({ marker }) => marker));
     updateLabels();
   }
 
